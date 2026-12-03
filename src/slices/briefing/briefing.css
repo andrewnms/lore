@@ -1,0 +1,352 @@
+.today-plates {
+  display: grid;
+  grid-template-columns: 44fr 33fr 23fr;
+  align-items: stretch;
+  gap: 16px;
+}
+
+@container (max-width: 1000px) {
+  .today-plates {
+    grid-template-columns: 1fr 1fr;
+  }
+  .today-plates > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 680px) {
+  .today-plates {
+    grid-template-columns: 1fr;
+  }
+}
+
+.today-plate {
+  animation: ui-arrive calc(240ms * var(--m)) var(--ease-atmosphere) backwards;
+}
+
+.today-plate:nth-child(2) {
+  animation-delay: calc(40ms * var(--m));
+}
+
+.today-plate:nth-child(3) {
+  animation-delay: calc(80ms * var(--m));
+}
+
+.today-quiet {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.today-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.today-diff-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.today-diff-mark {
+  flex: none;
+  font-size: 14px;
+}
+
+.today-diff-struck {
+  background: var(--accent-drift-wash);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.today-diff-struck .today-diff-mark {
+  color: var(--accent-drift);
+}
+
+.today-diff-struck s {
+  text-decoration-color: var(--accent-drift);
+  text-decoration-thickness: 1.5px;
+}
+
+.today-diff-new {
+  background: var(--accent-verdigris-wash);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.today-diff-new .today-diff-mark {
+  color: var(--accent-verdigris);
+}
+
+.today-diff-note {
+  margin: 0 0 0 14px;
+  padding: 2px 0 2px 12px;
+  border-left: 1px solid var(--border-strong);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.today-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.today-frames {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.today-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.today-frame-clip {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.today-frame-text {
+  display: block;
+  width: 100%;
+  height: calc(3 * 1.4em + 24px);
+  padding: 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--bg-recessed);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-primary);
+  transition: border-color var(--duration-seal) var(--ease-instrument);
+}
+
+.today-frame-code {
+  overflow: hidden;
+  font-size: 12.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-secondary);
+}
+
+.today-frame:focus-visible {
+  outline: none;
+}
+
+.today-frame:focus-visible .today-frame-text {
+  border-color: var(--accent-cerulean);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .today-frame:hover .today-frame-text {
+    border-color: var(--border-strong);
+  }
+}
+
+.today-chart {
+  position: relative;
+  margin: 0;
+}
+
+.today-chart-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.today-chart-area {
+  position: relative;
+  height: 132px;
+}
+
+.today-chart-area svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.today-chart-base {
+  stroke: var(--border-hairline);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.today-chart-line {
+  fill: none;
+  stroke: var(--accent-cerulean);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.today-chart-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--accent-cerulean);
+}
+
+.today-chart-days {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.today-chart-days [data-today] {
+  color: var(--accent-cerulean);
+}
+
+.today-nosales {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.today-nosales .ui-helper {
+  color: var(--accent-cerulean);
+}
+
+.today-trace {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.today-trace li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 24px;
+}
+
+.today-trace li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: -18px;
+  left: 5px;
+  width: 1px;
+  background: var(--border-hairline);
+}
+
+.today-trace-ring {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--accent-cerulean);
+  border-radius: 50%;
+  background: var(--bg-surface);
+}
+
+.today-trace [data-newest] .today-trace-ring {
+  background: var(--accent-cerulean);
+}
+
+.today-trace-task {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.today-trace-time {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.today-lead {
+  max-width: 40em;
+  margin: 16px 0;
+  color: var(--ink-secondary);
+}
+
+.today-no {
+  color: var(--accent-drift);
+}
+
+.today-block {
+  margin-top: 24px;
+}
+
+.today-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.today-text {
+  max-width: 60em;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.today-chain {
+  margin: 0;
+  padding-left: 1.4em;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today-plate {
+    animation: none;
+  }
+  .today-frame-text {
+    transition: none;
+  }
+}
