@@ -1,0 +1,13 @@
+node_modules
+dist
+src-tauri/target
+src-tauri/gen
+.dev-data
+.DS_Store
+
+# Other people's material (the original brand kit, recordings of other sites): kept on disk only
+docs/reference
+
+# Pictures of earlier looks and build steps: kept on disk only. The current screens are in docs/shots/clean
+docs/shots/*
+!docs/shots/clean

@@ -1,0 +1,43 @@
+{
+  "name": "lore",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vite --bypass-lock",
+    "build": "tsc --noEmit && vite build --bypass-lock",
+    "lint": "tsc --noEmit",
+    "test": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run",
+    "seed": "NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx dev/seed.ts",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/geist-sans": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tauri-apps/api": "~2.12.0",
+    "@tauri-apps/plugin-clipboard-manager": "~2.5.0",
+    "@tauri-apps/plugin-dialog": "~2.8.0",
+    "@tauri-apps/plugin-fs": "~2.7.0",
+    "@tauri-apps/plugin-http": "~2.9.0",
+    "@tauri-apps/plugin-opener": "~2.7.0",
+    "@tauri-apps/plugin-sql": "~2.6.0",
+    "@tauri-apps/plugin-window-state": "~2.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "~2.12.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@11.3.0"
+}
