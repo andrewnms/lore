@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Notion",
+    "url": "https://www.notion.com",
+    "why": "The best-known docs and wiki workspace with built-in AI, and the first tool Team Brain says it replaces."
+  },
+  {
+    "name": "Attio",
+    "url": "https://attio.com",
+    "why": "An AI-native CRM for startups. Buyers compare it with Team Brain's relationship tracking and email context."
+  },
+  {
+    "name": "Superhuman Docs (formerly Coda)",
+    "url": "https://coda.io",
+    "why": "An all-in-one docs, tables and apps workspace that connects to Claude and ChatGPT."
+  }
+]

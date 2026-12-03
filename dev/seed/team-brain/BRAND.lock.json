@@ -1,0 +1,47 @@
+{
+  "logo": "https://team-brain.com/brand/brain-b-app-icon.svg",
+  "colors": [
+    {
+      "name": "Near Black",
+      "hex": "#171717"
+    },
+    {
+      "name": "Charcoal",
+      "hex": "#2c2c2b"
+    },
+    {
+      "name": "Midnight Navy",
+      "hex": "#101828"
+    },
+    {
+      "name": "Soft Gray",
+      "hex": "#98989d"
+    },
+    {
+      "name": "Warm Stone",
+      "hex": "#d6d5d1"
+    },
+    {
+      "name": "Off White",
+      "hex": "#f5f5f7"
+    }
+  ],
+  "fonts": [
+    {
+      "role": "heading",
+      "family": "Lyon Text"
+    },
+    {
+      "role": "body",
+      "family": "System sans-serif (var(--font-sans))"
+    },
+    {
+      "role": "mono",
+      "family": "iA Writer Mono"
+    },
+    {
+      "role": "accent",
+      "family": "Permanent Marker"
+    }
+  ]
+}
