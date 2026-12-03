@@ -1,0 +1,30 @@
+[package]
+name = "lore"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.93"
+
+[lib]
+name = "lore_lib"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lore"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-sql = { version = "~2.6", features = ["sqlite"] }
+tauri-plugin-http = "~2.9"
+tauri-plugin-fs = "~2.7"
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "~2.8"
+tauri-plugin-window-state = "~2.5"
+tauri-plugin-clipboard-manager = "~2.5"
+keyring = { version = "3", features = ["apple-native"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "time", "macros", "rt-multi-thread", "sync"] }
