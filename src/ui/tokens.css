@@ -1,0 +1,139 @@
+/* Lore's look is the original brand kit, "Luminous Codex".
+   The first block holds the original names and values. The second maps the names the
+   app's own styles already use onto them, so one palette drives everything. */
+
+:root {
+  /* Two fonts: the clean sans for everything you read,
+     and the serif only for the single big title of a screen. */
+  --font-sans: 'Geist Sans', 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+
+  --ease-instrument: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-kinetic: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --ease-atmosphere: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-focus: 110ms;
+  --duration-seal: 150ms;
+  --duration-atmosphere: 200ms;
+  --duration-crystallize: 240ms;
+
+  --radius-chip: 4px;
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-stage: 16px;
+  --radius-pill: 9999px;
+
+  --rail-width: 208px;
+  --trace-width: 264px;
+  --topbar: 60px;
+
+  --bg-canvas: #faf9f5;
+  --bg-surface: #ffffff;
+  --bg-recessed: #f1efe8;
+  --bg-wash-periwinkle: rgba(121, 184, 255, 0.11);
+  --bg-wash-stone: rgba(198, 139, 60, 0.08);
+  --border-hairline: #e6e3da;
+  --border-strong: #d0ccc0;
+
+  --ink-primary: #14161f;
+  --ink-secondary: #3b4052;
+  --ink-muted: #646875;
+
+  --accent-cerulean: #1e4fd6;
+  --accent-cerulean-wash: #eaf0ff;
+  --accent-glacial: #79b8ff;
+  --accent-glacial-wash: rgba(121, 184, 255, 0.16);
+  --accent-ochre: #c68b3c;
+  --accent-ochre-wash: #fbf3e6;
+  --accent-verdigris: #1b7f62;
+  --accent-verdigris-wash: #e6f4ef;
+  --accent-drift: #c23b3b;
+  --accent-drift-wash: #fcecec;
+
+  --cta-bg: #14161f;
+  --cta-ink: #faf9f5;
+  --cta-dot: #79b8ff;
+  --shadow-card: 0 1px 2px rgba(20, 22, 31, 0.04), 0 8px 24px -12px rgba(20, 22, 31, 0.06);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  --bg-canvas: #0a0d16;
+  --bg-surface: #121728;
+  --bg-recessed: #192038;
+  --bg-wash-periwinkle: rgba(59, 123, 255, 0.14);
+  --bg-wash-stone: rgba(198, 139, 60, 0.07);
+  --border-hairline: #222c47;
+  --border-strong: #324066;
+
+  --ink-primary: #f4f2ec;
+  --ink-secondary: #c5cce0;
+  --ink-muted: #8e98b3;
+
+  --accent-cerulean: #3b7bff;
+  --accent-cerulean-wash: rgba(59, 123, 255, 0.18);
+  --accent-glacial: #79b8ff;
+  --accent-glacial-wash: rgba(121, 184, 255, 0.18);
+  --accent-ochre: #e0a854;
+  --accent-ochre-wash: rgba(224, 168, 84, 0.16);
+  --accent-verdigris: #2ed4a0;
+  --accent-verdigris-wash: rgba(46, 212, 160, 0.14);
+  --accent-drift: #f05e54;
+  --accent-drift-wash: rgba(240, 94, 84, 0.15);
+
+  --cta-bg: #f4f2ec;
+  --cta-ink: #0a0d16;
+  --cta-dot: #1e4fd6;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px -12px rgba(4, 8, 22, 0.65);
+
+  color-scheme: dark;
+}
+
+/* The app's own names, kept so every screen's styles keep working. A "panel" used to be a
+   black block; in this look it is a soft white card, so the pair below flips with it. */
+:root,
+[data-theme='dark'] {
+  --paper: var(--bg-canvas);
+  --paper-2: var(--bg-recessed);
+  --paper-3: var(--border-hairline);
+  --ink: var(--ink-primary);
+  --ink-2: var(--ink-secondary);
+  --mute: var(--ink-muted);
+  --line: var(--border-hairline);
+  --line-strong: var(--border-strong);
+  --panel: var(--bg-surface);
+  --panel-2: var(--bg-recessed);
+  --panel-ink: var(--ink-primary);
+  --panel-mute: var(--ink-muted);
+  --panel-line: var(--border-hairline);
+  --accent: var(--accent-cerulean);
+  --accent-fill: var(--accent-cerulean);
+  --lime: var(--accent-verdigris-wash);
+  --on-ink: var(--cta-ink);
+  --on-accent: #ffffff;
+  --ghost: var(--bg-recessed);
+  --glass: var(--bg-canvas);
+  --scrim: rgba(20, 22, 31, 0.06);
+
+  --text-mono: 11px;
+  --text-small: 12.5px;
+  --text-body: 14.5px;
+  --text-lead: 20px;
+  --text-title: 40px;
+  --text-huge: 72px;
+  --text-row: 24px;
+
+  --tight: 8px;
+  --moderate: 24px;
+  --vast: 72px;
+  --edge: 24px;
+  --gutter: 16px;
+
+  --bar: 28px;
+  --radius: var(--radius-control);
+  --control: 38px;
+  --slide: min(520px, 46%);
+  --ease: var(--ease-instrument);
+  --ease-out: var(--ease-atmosphere);
+}
