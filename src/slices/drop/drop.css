@@ -1,0 +1,343 @@
+.drop-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* The first-run view owns the whole window; a percentage would collapse to the content's height here. */
+  min-height: 100vh;
+  padding: 28px 40px 24px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.drop-stage > :not(.drop-art) {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.drop-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: ui-fade calc(240ms * var(--m)) var(--ease-atmosphere) backwards;
+}
+
+.drop-word {
+  padding-left: 0.42em;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.drop-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  min-height: 0;
+}
+
+.drop-stage .drop-main:has(> .drop-hero) {
+  justify-content: flex-start;
+  padding-top: 8vh;
+}
+
+.drop-art {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  height: min(58vh, 600px);
+  width: auto;
+  opacity: 0.85;
+  pointer-events: none;
+  user-select: none;
+  animation: ui-fade calc(240ms * var(--m)) var(--ease-atmosphere) backwards;
+}
+
+.drop-art[data-side='left'] {
+  clip-path: inset(0 3px 0 0);
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 25%, transparent 84%), linear-gradient(to top, #000 45%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, #000 25%, transparent 84%), linear-gradient(to top, #000 45%, transparent);
+  mask-composite: intersect;
+}
+
+.drop-art[data-side='right'] {
+  clip-path: inset(0 0 0 3px);
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 25%, transparent 84%), linear-gradient(to top, #000 45%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, #000 25%, transparent 84%), linear-gradient(to top, #000 45%, transparent);
+  mask-composite: intersect;
+}
+
+[data-theme='dark'] .drop-art {
+  opacity: 0.16;
+}
+
+@container (max-width: 900px) {
+  .drop-art {
+    opacity: 0.4;
+  }
+}
+
+.drop-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.drop-hero > * {
+  animation: ui-arrive calc(240ms * var(--m)) var(--ease-atmosphere) backwards;
+}
+
+.drop-hero > :nth-child(2) {
+  animation-delay: calc(30ms * var(--m));
+}
+
+.drop-hero > :nth-child(n + 3) {
+  animation-delay: calc(60ms * var(--m));
+}
+
+.drop-hero .ui-ask {
+  width: 100%;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.drop-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9cqi, 104px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-primary);
+}
+
+.drop-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.drop-helpers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.drop-findings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.drop-finding:last-child {
+  grid-column: 1 / -1;
+}
+
+.drop-helper,
+.drop-finding {
+  animation: ui-arrive calc(200ms * var(--m)) var(--ease-atmosphere) backwards;
+}
+
+.drop-helper:nth-child(2),
+.drop-finding:nth-child(2) {
+  animation-delay: calc(20ms * var(--m));
+}
+
+.drop-helper:nth-child(n + 3),
+.drop-finding:nth-child(n + 3) {
+  animation-delay: calc(40ms * var(--m));
+}
+
+.drop-corner {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.ui-plate.drop-helper {
+  gap: 12px;
+}
+
+.drop-helper-line {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.drop-helper-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@container (max-width: 860px) {
+  .drop-helpers,
+  .drop-findings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 560px) {
+  .drop-helpers,
+  .drop-findings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ui-plate.drop-finding {
+  gap: 12px;
+}
+
+.drop-finding-text {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  text-wrap: pretty;
+}
+
+.drop-finding-foot {
+  margin: auto 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.drop-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.drop-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  outline: 1px solid var(--border-hairline);
+  outline-offset: -1px;
+}
+
+.drop-list,
+.drop-marks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drop-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drop-list-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.drop-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.drop-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--duration-focus) var(--ease-instrument);
+}
+
+.drop-link:hover {
+  color: var(--accent-cerulean);
+}
+
+.drop-marks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 16px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.drop-marks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drop-marks li::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+}
+
+.drop-marks li[data-has] {
+  color: var(--ink-primary);
+}
+
+.drop-marks li[data-has]::before {
+  border-color: var(--accent-verdigris);
+  background: var(--accent-verdigris);
+}
+
+.drop-asked {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.drop-fix {
+  display: grid;
+  gap: 16px;
+  max-width: 880px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-brand,
+  .drop-art,
+  .drop-hero > *,
+  .drop-helper,
+  .drop-finding {
+    animation: none;
+  }
+}
