@@ -1,0 +1,3 @@
+# A Mac app whose features are TypeScript slices, with a dev bridge
+
+Lore is a Tauri 2 Mac app (Dru's pick, 2026-12-03), but nearly all of its logic lives in TypeScript, one folder per feature (a slice), behind a small Platform interface. Rust only hosts the Tauri plugins, runs local programs (`claude`, `ffmpeg`, `gh`) and reaches the Keychain. In a plain browser tab the same app runs against a Vite dev bridge (node:sqlite, child processes, fetch), so ten agents could build and test slices in parallel without fighting over one Rust build or one window. The cost: two Platform implementations to keep in step, and the AI runs as the Mac owner's `claude -p` login, so Lore needs Claude Code installed where it runs.
