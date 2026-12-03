@@ -1,0 +1,95 @@
+import { lazy } from 'react'
+import { BookOpenText, Cards, ChartLineUp, Drop, FilmSlate, PaperPlaneTilt, SealCheck, SquaresFour, SunHorizon } from '@phosphor-icons/react'
+import type { Slice } from './types'
+
+export const SLICES: Slice[] = [
+  {
+    id: 'drop',
+    title: 'Start',
+    job: "Paste a link; get the Brand's first Lore, three Rivals with their ads, and a first Copy diff.",
+    place: 'full',
+    icon: Drop,
+    Screen: lazy(() => import('./drop')),
+  },
+  {
+    id: 'briefing',
+    title: 'Today',
+    job: 'One list of what needs a decision today, across Brands, plus the quiet rail of what the agents ran.',
+    place: 'rail',
+    shortcut: '1',
+    icon: SunHorizon,
+    Screen: lazy(() => import('./briefing')),
+  },
+  {
+    id: 'swipes',
+    title: 'Ideas',
+    job: "Save Swipes, read their Teardown, follow Rivals' ads, find Outliers and Buying signals.",
+    place: 'rail',
+    shortcut: '2',
+    icon: Cards,
+    Screen: lazy(() => import('./swipes')),
+  },
+  {
+    id: 'canvas',
+    title: 'Plan',
+    job: 'A Board of cards and lines that flips into a Table; Sample-of-3 before making many.',
+    place: 'rail',
+    shortcut: '3',
+    icon: SquaresFour,
+    Screen: lazy(() => import('./canvas')),
+  },
+  {
+    id: 'studio',
+    title: 'Videos',
+    job: 'Turn an idea into a 9:16 reel: script in Voice, scenes, captions, safe zones, a Critic score, an MP4.',
+    place: 'rail',
+    shortcut: '4',
+    icon: FilmSlate,
+    dark: true,
+    Screen: lazy(() => import('./studio')),
+  },
+  {
+    id: 'ledger',
+    title: 'Money',
+    job: 'Tie sales to Posts through Tracked links; ask a question and get a number with its Receipt, or Unknown.',
+    place: 'rail',
+    shortcut: '5',
+    icon: ChartLineUp,
+    Screen: lazy(() => import('./ledger')),
+  },
+  {
+    id: 'approve',
+    title: 'Check',
+    job: 'The one inbox: J/K to move, E to edit, ⌘Enter to approve; a Client review page export.',
+    place: 'rail',
+    shortcut: '6',
+    icon: SealCheck,
+    Screen: lazy(() => import('./approve')),
+  },
+  {
+    id: 'social',
+    title: 'Calendar',
+    job: 'The calendar; one launch fanned out per Speaker and Channel; approved Posts scheduled through Buffer.',
+    place: 'send',
+    icon: PaperPlaneTilt,
+    Screen: lazy(() => import('./social')),
+  },
+  {
+    id: 'outbound',
+    title: 'Emails and ads',
+    job: 'Cold email Sequences, ad Cohorts, and website and AI-search files, exported for the tools that send them.',
+    place: 'send',
+    icon: PaperPlaneTilt,
+    Screen: lazy(() => import('./outbound')),
+  },
+  {
+    id: 'playbooks',
+    title: 'Jobs',
+    job: "Playbooks as SKILL.md packs run with the Brand's Lore; a lore MCP server and CLI for Claude Code.",
+    place: 'below',
+    icon: BookOpenText,
+    Screen: lazy(() => import('./playbooks')),
+  },
+]
+
+export const sliceById = (id: string) => SLICES.find((slice) => slice.id === id)
